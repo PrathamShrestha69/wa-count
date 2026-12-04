@@ -38,7 +38,7 @@ echo "== Resources"
 
 echo "== Java glue"
 mapfile -t SOURCES < <(find "$ROOT/android/java" "$OUT/gen" -name '*.java' | while read -r f; do native "$f"; done)
-javac --release 11 -Xlint:-options -classpath "$(native "$JAR")" -d "$(native "$OUT/classes")" "${SOURCES[@]}"
+javac --release 11 -encoding UTF-8 -Xlint:-options -classpath "$(native "$JAR")" -d "$(native "$OUT/classes")" "${SOURCES[@]}"
 mapfile -t CLASSES < <(find "$OUT/classes" -name '*.class' | while read -r f; do native "$f"; done)
 "$BT/d8$BAT" --release --min-api 26 --lib "$(native "$JAR")" --output "$(native "$OUT/stage")" "${CLASSES[@]}"
 

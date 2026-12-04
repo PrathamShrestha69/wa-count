@@ -229,6 +229,11 @@ public final class PanelService extends AccessibilityService {
                 WindowManager.LayoutParams.MATCH_PARENT, WindowManager.LayoutParams.FLAG_LAYOUT_NO_LIMITS);
         wm.addView(root, p);
         panel = root;
+        // Samsung's panel can start opening from the same swipe; close it under ours.
+        if (Build.VERSION.SDK_INT >= 31) {
+            performGlobalAction(GLOBAL_ACTION_DISMISS_NOTIFICATION_SHADE);
+            h.postDelayed(() -> performGlobalAction(GLOBAL_ACTION_DISMISS_NOTIFICATION_SHADE), 250);
+        }
 
         root.setAlpha(0f);
         sv.setTranslationY(-Ui.dp(this, 48));

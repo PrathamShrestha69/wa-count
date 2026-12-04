@@ -24,13 +24,7 @@ public final class MainActivity extends Activity {
         super.onCreate(state);
         int pad = Ui.dp(this, 22);
         LinearLayout root = Ui.col(this);
-        root.setPadding(pad, pad * 2, pad, pad);
-
-        TextView title = new TextView(this);
-        title.setText("Root");
-        title.setTextSize(32);
-        title.setTypeface(android.graphics.Typeface.DEFAULT_BOLD);
-        root.addView(title);
+        root.setPadding(pad, 0, pad, pad);
 
         section(root, "Features");
         feature(root, "WhatsApp summary",
