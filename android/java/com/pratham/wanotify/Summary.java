@@ -45,8 +45,10 @@ final class Summary {
                 .setColor(GREEN)
                 .setContentTitle("WhatsApp")
                 .setContentText(text)
-                .setStyle(new Notification.DecoratedCustomViewStyle())
+                // No DecoratedCustomViewStyle: the green card fills the whole notification,
+                // without Android's header (extra app icon, expand arrow).
                 .setCustomContentView(view)
+                .setCustomBigContentView(view)
                 .setCustomHeadsUpContentView(view)
                 .setContentIntent(open)
                 .setDeleteIntent(dismissed)
