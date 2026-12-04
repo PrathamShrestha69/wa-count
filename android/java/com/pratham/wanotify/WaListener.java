@@ -13,21 +13,43 @@ import android.service.notification.StatusBarNotification;
 public final class WaListener extends NotificationListenerService {
     static final String WHATSAPP = "com.whatsapp";
 
+    /** The connected listener, so Root's notification panel can list and clear notifications. */
+    static WaListener live;
+    /** Set while Root's notification panel is open; runs on every change. */
+    static Runnable onChange;
+
     @Override
     public void onListenerConnected() {
+        live = this;
         Core.init(this);
         StatusBarNotification[] active = getActiveNotifications();
-        if (active == null) return;
-        for (StatusBarNotification sbn : active) handle(sbn, false);
+        if (active != null) for (StatusBarNotification sbn : active) handle(sbn, false);
+        changed();
+    }
+
+    @Override
+    public void onListenerDisconnected() {
+        if (live == this) live = null;
     }
 
     @Override
     public void onNotificationPosted(StatusBarNotification sbn) {
         handle(sbn, true);
+        changed();
+    }
+
+    @Override
+    public void onNotificationRemoved(StatusBarNotification sbn) {
+        changed();
+    }
+
+    private static void changed() {
+        if (onChange != null) onChange.run();
     }
 
     private void handle(StatusBarNotification sbn, boolean live) {
         if (!WHATSAPP.equals(sbn.getPackageName())) return;
+        if (!Prefs.summary(this)) return; // WhatsApp summary switched off in the Root app
         Notification n = sbn.getNotification();
         if ((n.flags & Notification.FLAG_ONGOING_EVENT) != 0) return;
         boolean groupSummary = (n.flags & Notification.FLAG_GROUP_SUMMARY) != 0;

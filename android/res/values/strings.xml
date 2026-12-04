@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="a11y_desc">Root panel: swipe down from the top. The right half opens the Root controls (Wi-Fi, Bluetooth, brightness, volume, music) and the left half opens the Root notification list. Root only watches touches on the thin strip at the top of the screen and reads nothing on screen.</string>
+</resources>
