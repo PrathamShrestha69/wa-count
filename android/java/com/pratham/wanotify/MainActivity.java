@@ -18,6 +18,7 @@ public final class MainActivity extends Activity {
     private TextView listenerStatus;
     private TextView panelStatus;
     private TextView writeStatus;
+    private Switch panelSwitch;
 
     @Override
     protected void onCreate(Bundle state) {
@@ -37,12 +38,11 @@ public final class MainActivity extends Activity {
                         Core.clear();
                     }
                 });
-        feature(root, "Root panel",
-                "Swipe down from the top: right side for controls, left side for notifications.",
-                Prefs.panel(this), (b, on) -> {
-                    Prefs.set(this, Prefs.PANEL, on);
-                    if (PanelService.live != null) PanelService.live.updateStrip();
-                });
+        panelSwitch = feature(root, "Root panel",
+                "Swipe down from the top: right side for controls, left side for notifications. "
+                        + "Switching it off turns Root's accessibility service fully off (good before "
+                        + "playing games). To switch it back on, turn on Root in Accessibility.",
+                panelOn(), null);
 
         section(root, "Permissions");
         listenerStatus = permission(root, "Notification access",
@@ -70,8 +70,8 @@ public final class MainActivity extends Activity {
         root.addView(t, p);
     }
 
-    private void feature(LinearLayout root, String name, String desc, boolean on,
-                         CompoundButton.OnCheckedChangeListener change) {
+    private Switch feature(LinearLayout root, String name, String desc, boolean on,
+                           CompoundButton.OnCheckedChangeListener change) {
         Switch s = new Switch(this);
         s.setText(name);
         s.setTextSize(17);
@@ -79,7 +79,23 @@ public final class MainActivity extends Activity {
         s.setOnCheckedChangeListener(change);
         root.addView(s, Ui.top(this, 14));
         root.addView(small(desc));
+        return s;
     }
+
+    private boolean panelOn() {
+        return contains(Settings.Secure.ENABLED_ACCESSIBILITY_SERVICES, PanelService.class);
+    }
+
+    private final CompoundButton.OnCheckedChangeListener panelChange = (b, on) -> {
+        if (!on) {
+            if (PanelService.live != null) PanelService.live.turnOff();
+            b.postDelayed(this::onResume, 500);
+        } else {
+            android.widget.Toast.makeText(this, "Turn on Root under Installed apps / Installed services",
+                    android.widget.Toast.LENGTH_LONG).show();
+            startActivity(new Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS));
+        }
+    };
 
     private TextView permission(LinearLayout root, String name, String desc, Intent open) {
         LinearLayout row = Ui.row(this);
@@ -114,7 +130,11 @@ public final class MainActivity extends Activity {
     protected void onResume() {
         super.onResume();
         show(listenerStatus, contains("enabled_notification_listeners", WaListener.class));
-        show(panelStatus, contains(Settings.Secure.ENABLED_ACCESSIBILITY_SERVICES, PanelService.class));
+        boolean panel = panelOn();
+        show(panelStatus, panel);
+        panelSwitch.setOnCheckedChangeListener(null);
+        panelSwitch.setChecked(panel);
+        panelSwitch.setOnCheckedChangeListener(panelChange);
         show(writeStatus, Settings.System.canWrite(this));
     }
 

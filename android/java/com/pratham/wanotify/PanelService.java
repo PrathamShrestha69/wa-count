@@ -85,6 +85,15 @@ public final class PanelService extends AccessibilityService {
         super.onDestroy();
     }
 
+    /**
+     * Root panel switched off: turn the whole accessibility service off, so while you play
+     * a game nothing of Root is running or listed. Only the user can turn it back on.
+     */
+    void turnOff() {
+        shutdown();
+        disableSelf();
+    }
+
     private void shutdown() {
         if (live != this) return;
         closeNow();
@@ -102,7 +111,7 @@ public final class PanelService extends AccessibilityService {
     void updateStrip() {
         KeyguardManager km = getSystemService(KeyguardManager.class);
         PowerManager pm = getSystemService(PowerManager.class);
-        boolean want = Prefs.panel(this) && pm.isInteractive() && !km.isKeyguardLocked();
+        boolean want = pm.isInteractive() && !km.isKeyguardLocked();
         if (want && strip == null) addStrip();
         else if (!want) {
             removeStrip();
