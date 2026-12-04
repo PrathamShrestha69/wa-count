@@ -1,0 +1,5 @@
+build/
+rust/target/
+*.apk
+*.keystore
+*.jks
