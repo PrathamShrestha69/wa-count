@@ -1,4 +1,4 @@
-# WA Count
+# Root (wa-count)
 
 Android app that replaces WhatsApp's message notifications with one green summary that shows
 only the counts, everywhere (lock screen, home screen, inside other apps):
@@ -44,7 +44,7 @@ adb shell pm grant com.pratham.wanotify android.permission.POST_NOTIFICATIONS
 adb shell cmd notification allow_listener com.pratham.wanotify/com.pratham.wanotify.WaListener
 ```
 
-Or open **WA Count** on the phone and tap **Notification access settings**.
+Or open **Root** on the phone and tap **Notification access settings**.
 
 Then in WhatsApp: **Settings → Notifications** → turn off **Use high priority notifications** for
 Messages and Groups. Otherwise WhatsApp's own pop-up flashes for a moment before the app removes it.

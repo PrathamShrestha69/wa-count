@@ -17,17 +17,16 @@
         <package android:name="com.whatsapp" />
     </queries>
 
-    <!-- The app label is what the notification header shows, so it reads "WhatsApp". -->
     <application
         android:allowBackup="false"
         android:extractNativeLibs="true"
         android:icon="@mipmap/ic_launcher"
-        android:label="WhatsApp">
+        android:label="Root">
 
         <activity
             android:name=".MainActivity"
             android:exported="true"
-            android:label="WA Count"
+            android:label="Root"
             android:theme="@android:style/Theme.DeviceDefault.DayNight">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -50,7 +49,7 @@
         <service
             android:name=".WaListener"
             android:exported="true"
-            android:label="WA Count"
+            android:label="Root"
             android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE">
             <intent-filter>
                 <action android:name="android.service.notification.NotificationListenerService" />

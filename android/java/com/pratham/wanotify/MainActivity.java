@@ -45,6 +45,6 @@ public final class MainActivity extends Activity {
         boolean on = enabled != null && enabled.contains(me);
         status.setText(on
                 ? "On: WhatsApp notifications show only the message and chat count."
-                : "Off: allow notification access for WA Count.");
+                : "Off: allow notification access for Root.");
     }
 }

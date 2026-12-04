@@ -1,16 +1,24 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Root app icon: a chip with three pins on each side. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="108dp"
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
-    <group
-        android:scaleX="2.5"
-        android:scaleY="2.5"
-        android:translateX="24"
-        android:translateY="24">
-        <path
-            android:fillColor="#FFFFFFFF"
-            android:pathData="M12,2C6.48,2 2,6.48 2,12c0,1.85 0.5,3.58 1.38,5.07L2,22l4.93,-1.38C8.42,21.5 10.15,22 12,22c5.52,0 10,-4.48 10,-10S17.52,2 12,2z" />
-    </group>
+    <!-- pins -->
+    <path
+        android:fillColor="#FFCBD5E1"
+        android:pathData="M42,28h4v8h-4zM42,72h4v8h-4zM28,42h8v4h-8zM72,42h8v4h-8zM52,28h4v8h-4zM52,72h4v8h-4zM28,52h8v4h-8zM72,52h8v4h-8zM62,28h4v8h-4zM62,72h4v8h-4zM28,62h8v4h-8zM72,62h8v4h-8z" />
+    <!-- body -->
+    <path
+        android:fillColor="#FF10B981"
+        android:pathData="M40,36H68A4,4 0,0 1,72 40V68A4,4 0,0 1,68 72H40A4,4 0,0 1,36 68V40A4,4 0,0 1,40 36Z" />
+    <!-- die -->
+    <path
+        android:fillColor="#FF064E3B"
+        android:pathData="M46,46h16v16h-16z" />
+    <!-- pin-1 mark -->
+    <path
+        android:fillColor="#FF064E3B"
+        android:pathData="M41.5,41.5m-1.5,0a1.5,1.5 0,1 1,3 0a1.5,1.5 0,1 1,-3 0" />
 </vector>
