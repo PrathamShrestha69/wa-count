@@ -1,3 +1,5 @@
+Problem : I had my phone password lost and it had this privacy feature, but my spare phone im using now doesn't have it so i build this app for my privacy.
+
 # Root (wa-count)
 
 Android app that replaces WhatsApp's message notifications with one green summary that shows
